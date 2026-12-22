@@ -83,7 +83,7 @@ const features = [
 const answers = [
   [
     "Apakah saya perlu membuat akun?",
-    "Tidak. Kamu bisa memakai aplikasi desktop v1.9.0 tanpa akun. Fitur utamanya berjalan offline.",
+    "Tidak. Kamu bisa memakai aplikasi desktop tanpa akun. Fitur utamanya berjalan offline.",
   ],
   [
     "Di mana data saya disimpan?",
@@ -230,7 +230,7 @@ function App() {
           <Installer />
           <p>
             {version
-              ? "Periksa SHA-256 installer sebelum menjalankannya."
+              ? "Periksa SHA-256 sebelum menginstal. Installer v2.0.0 belum ditandatangani secara digital. Windows dapat menampilkan peringatan penerbit tidak dikenal."
               : "Saat tersedia, installer dan checksum akan diterbitkan di GitHub Releases."}
           </p>
           {version && (
@@ -259,14 +259,21 @@ function App() {
               diperlukan untuk memasang Microsoft Edge WebView2.
             </li>
             <li>
-              Buka Pengaturan, ganti nama panggilan, lalu pilih{" "}
-              <strong>Hapus data contoh</strong> jika ingin memulai dari kosong.
+              Pada pemakaian pertama, isi nama panggilan, pilih lokasi data dan
+              cadangan, lalu klik <strong>Mulai tanpa akun</strong>. Profil baru
+              dimulai kosong.
             </li>
           </ol>
         </section>
         <section id="pembaruan">
           <b>Pembaruan</b>
           <h2>Riwayat versi desktop</h2>
+          {version && (
+            <p>
+              <strong>v2.0.0</strong>　Profil lokal kosong, pilihan drive saat
+              pertama dibuka, dan panduan privasi.
+            </p>
+          )}
           <p>
             <strong>v1.9.0</strong>　Peningkatan kinerja dan stabilitas
             aplikasi.
@@ -293,12 +300,20 @@ function App() {
           ))}
         </section>
         <section id="privasi">
-          <h3>Privasi</h3>
+          <h3>Lisensi dan privasi</h3>
+          <p>
+            Nice Dream Production mengizinkan penggunaan pribadi dan bisnis
+            secara gratis. Kode sumber aplikasi desktop tetap privat. Baca
+            lisensi dan pemberitahuan privasi di installer atau Pengaturan
+            aplikasi. Hubungi{" "}
+            <a href="mailto:instanteen117@gmail.com">instanteen117@gmail.com</a>{" "}
+            untuk pertanyaan privasi. Jangan kirim PIN atau cadangan pribadi.
+          </p>
           <p>
             Halaman unduhan ini tidak menggunakan cookie pelacak atau analitik.
             Server yang melayani unduhan dapat mencatat alamat IP dan waktu
-            akses. Data dashboard v1.9.0 tersimpan lokal dan tidak diunggah oleh
-            situs ini.
+            akses. Data dashboard edisi lokal tersimpan lokal dan tidak diunggah
+            oleh situs ini.
           </p>
         </section>
       </main>
