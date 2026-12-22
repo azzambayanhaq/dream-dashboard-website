@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.tools/
+.env*
+*.log
+*.exe
+*.msi
+*.zip
+*.db*
+*.pem
+*.key
