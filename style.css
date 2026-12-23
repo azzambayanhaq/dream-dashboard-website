@@ -83,8 +83,7 @@ summary,
   align-items: center;
 }
 .bar,
-summary,
-.hero {
+summary {
   justify-content: space-between;
 }
 .bar {
@@ -127,7 +126,7 @@ details[open] {
   color: var(--accent);
 }
 .actions {
-  gap: 22px;
+  gap: 15px;
 }
 .actions a {
   gap: 6px;
@@ -176,13 +175,16 @@ details[open] {
 .mobile-download {
   display: none;
 }
-.hero {
-  display: flex;
-  align-items: center;
-  padding: clamp(70px, 7vw, 104px) 2%;
-}
 .intro {
-  width: 53%;
+  text-align: center;
+  padding: clamp(54px, 6vw, 84px) 0;
+}
+.intro .pill,
+.intro p {
+  margin-inline: auto;
+}
+.buttons {
+  justify-content: center;
 }
 .pill {
   width: fit-content;
@@ -207,7 +209,7 @@ h1 {
   margin: 10px 0 38px;
   font-weight: 800;
 }
-.hero h1 {
+.intro h1 {
   font-size: clamp(52px, 5.65vw, 78px);
   line-height: 1.1;
   margin: 22px 0;
@@ -221,10 +223,10 @@ small,
 footer {
   color: var(--muted);
 }
-.hero p {
+.intro p {
   font-size: 18px;
-  max-width: 495px;
-  margin: 0;
+  max-width: 590px;
+  margin: 0 auto;
 }
 .buttons {
   margin: 32px 0 17px;
@@ -232,49 +234,6 @@ footer {
 }
 small {
   font-size: 13px;
-}
-.orbit {
-  position: relative;
-  width: 41%;
-  aspect-ratio: 1;
-  padding: 15px;
-  border-radius: 50%;
-  box-shadow: var(--raised);
-}
-.landscape {
-  height: 100%;
-  border-radius: 50%;
-  background: url("./night.png") 82% center/cover;
-  box-shadow:
-    inset 5px 6px 14px #070321b0,
-    0 2px 3px white;
-}
-.orbit span {
-  display: grid;
-  place-items: center;
-  position: absolute;
-  width: 17%;
-  aspect-ratio: 1;
-  border-radius: 31%;
-  background: var(--base);
-  color: var(--accent);
-  box-shadow:
-    inset 2px 2px 4px white,
-    6px 9px 18px #20125155;
-}
-.orbit svg {
-  width: 48%;
-  height: 48%;
-}
-.orbit span:first-of-type {
-  left: 0;
-  top: 12%;
-  transform: rotate(-12deg);
-}
-.orbit span:last-of-type {
-  right: 1%;
-  bottom: 10%;
-  transform: rotate(12deg);
 }
 .frame {
   display: block;
@@ -290,7 +249,7 @@ small {
 }
 .showcase {
   margin: 0 auto 70px;
-  max-width: 1080px;
+  max-width: 1200px;
 }
 section {
   margin: 75px auto;
@@ -298,7 +257,7 @@ section {
 }
 #pratinjau,
 #fitur {
-  max-width: 1080px;
+  max-width: 1200px;
 }
 #pratinjau {
   text-align: center;
@@ -405,7 +364,7 @@ footer .brand {
   margin-right: auto;
   color: var(--ink);
 }
-@media (max-width: 1080px) {
+@media (max-width: 1200px) {
   .menu {
     display: flex;
     width: 42px;
@@ -433,28 +392,6 @@ footer .brand {
   .buttons .button {
     font-size: 14px;
     padding: 0 14px;
-  }
-}
-@media (max-width: 920px) {
-  .hero {
-    flex-direction: column;
-    gap: 48px;
-    text-align: center;
-    padding: 54px 0;
-  }
-  .intro {
-    width: 100%;
-  }
-  .pill,
-  .hero p {
-    margin: auto;
-  }
-  .buttons {
-    justify-content: center;
-  }
-  .orbit {
-    width: min(85%, 410px);
-    padding: 11px;
   }
 }
 @media (max-width: 680px) {
@@ -487,10 +424,10 @@ footer .brand {
     width: 35px;
     height: 35px;
   }
-  .hero h1 {
+  .intro h1 {
     font-size: clamp(38px, 11vw, 60px);
   }
-  .hero p {
+  .intro p {
     font-size: 16px;
   }
   .buttons {
@@ -543,5 +480,72 @@ footer .brand {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --base: #202235;
+  --ink: #f1efff;
+  --muted: #c0c2db;
+  --accent: #bea4ff;
+  --raised: -7px -7px 16px #2c2f47, 8px 9px 18px #131421;
+  --soft: -4px -4px 9px #31334d, 4px 5px 10px #12131f;
+  --inset: inset 4px 4px 9px #131421, inset -4px -4px 9px #30324b;
+}
+[data-theme="dark"] :is(.primary, .small) {
+  box-shadow:
+    inset 1px 2px 3px #ffffff40,
+    var(--soft);
+}
+[data-theme="dark"] footer {
+  border-color: #353851;
+}
+.preference {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  box-shadow: var(--soft);
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.preference:active {
+  box-shadow: var(--inset);
+}
+@media (max-width: 680px) {
+  .preference {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+    border-radius: 11px;
+  }
+  .actions {
+    gap: 9px;
+  }
+}
+
+@media (max-width: 440px) {
+  .bar {
+    padding-inline: 9px;
+  }
+  .actions {
+    gap: 7px;
+  }
+  .actions a svg {
+    display: none;
+  }
+  .bar .brand {
+    font-size: 13px;
+  }
+}
+@media (max-width: 365px) {
+  .bar .brand {
+    font-size: 0;
+  }
+  .bar .brand img {
+    width: 31px;
   }
 }

@@ -23,6 +23,7 @@ try {
   for (const width of [1440, 390, 768, 320]) {
     const page = await browser.newPage({
       viewport: { width, height: 900 },
+      colorScheme: "light",
       reducedMotion: "reduce",
     });
     const errors = [];
@@ -52,7 +53,7 @@ try {
     for (const link of await page.locator(".primary").all())
       assert.equal(await link.getAttribute("href"), release.url);
     async function visit(id) {
-      const mobile = width <= 1080 && (id !== "unduh" || width <= 680);
+      const mobile = width <= 1200 && (id !== "unduh" || width <= 680);
       if (mobile) await page.locator(".menu").click();
       const selector = id === "unduh" && !mobile ? ".actions" : "nav";
       await page.locator(selector + ' a[href="/' + id + '"]').click();
@@ -96,6 +97,39 @@ try {
     }
     await page.goto("http://127.0.0.1:4191/#fitur");
     await page.locator("#fitur").waitFor();
+    await page.locator(".language").click();
+    await page.locator(".theme").click();
+    assert.equal(await page.locator("h1").innerText(), "Your day in one place");
+    await page.locator("header .brand").click();
+    assert.equal(await page.locator("html").getAttribute("lang"), "en");
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+    if (process.env.SITE_SHOTS)
+      await page.screenshot({ path: ".tools/dark" + width + ".png" });
+    for (const id of [
+      "pratinjau",
+      "panduan",
+      "faq",
+      "unduh",
+      "privasi",
+      "pembaruan",
+    ]) {
+      await page.goto("http://127.0.0.1:4191/" + id);
+      await page.locator("h1").waitFor();
+      assert.equal(await page.locator("html").getAttribute("lang"), "en");
+      assert(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        id,
+      );
+    }
+    await page.locator(".language").click();
+    await page.locator(".theme").click();
+    assert.equal(await page.locator("html").getAttribute("lang"), "id");
+    assert.equal(
+      await page.locator("html").getAttribute("data-theme"),
+      "light",
+    );
     assert.deepEqual(errors, []);
     await page.close();
     console.log(width, "OK");
