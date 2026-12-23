@@ -39,6 +39,14 @@ try {
     if (process.env.SITE_SHOTS)
       await page.screenshot({ path: ".tools/site" + width + ".png" });
 
+    for (const name of ["Masuk", "Buka Web App"]) {
+      const link = page.getByRole("link", { name, exact: true });
+      assert(await link.isVisible());
+      assert.equal(
+        await link.getAttribute("href"),
+        process.env.PUBLIC_APP_URL || "https://dreamapp.nicedream.my.id",
+      );
+    }
     for (const link of await page.locator(".primary").all())
       assert.equal(await link.getAttribute("href"), release.url);
     if (release.version) {

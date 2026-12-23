@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowUpRight,
-  ArrowDown,
   ChevronRight,
   ChevronDown,
   Download,
@@ -83,7 +82,7 @@ const features = [
 const answers = [
   [
     "Apakah saya perlu membuat akun?",
-    "Tidak. Kamu bisa memakai aplikasi desktop tanpa akun. Fitur utamanya berjalan offline.",
+    "Tidak. Kamu bisa memakai aplikasi desktop tanpa akun. Fitur utamanya berjalan offline. Web App memerlukan akun dan koneksi internet.",
   ],
   [
     "Di mana data saya disimpan?",
@@ -176,12 +175,12 @@ function App() {
           </p>
           <div className="buttons">
             <Installer />
-            <a className="button secondary" href="#pratinjau">
-              Lihat pratinjau <ArrowDown size={18} />
+            <a className="button secondary" href={login}>
+              Buka Web App <ArrowUpRight size={18} />
             </a>
           </div>
           <small>
-            Windows 64-bit　·　{version && size + "　·　"}Tanpa akun
+            Windows 64-bit · {version && size + " · "}Desktop tanpa akun
           </small>
         </div>
       </div>
@@ -301,6 +300,11 @@ function App() {
         </section>
         <section id="privasi">
           <h3>Lisensi dan privasi</h3>
+          <p>
+            Web App menggunakan Supabase untuk autentikasi dan penyimpanan
+            dashboard terenkripsi. Simpan frasa sandi cloud secara aman. Desktop
+            v2.0.0 tetap berjalan lokal.
+          </p>
           <p>
             Nice Dream Production mengizinkan penggunaan pribadi dan bisnis
             secara gratis. Kode sumber aplikasi desktop tetap privat. Baca

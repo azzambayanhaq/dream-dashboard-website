@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { releaseInfo } from "./release.mjs";
 import metadata from "./release.json" with { type: "json" };
 
-const account = process.env.PUBLIC_APP_URL || "";
+const account =
+  process.env.PUBLIC_APP_URL || "https://dreamapp.nicedream.my.id";
 if (
   account &&
   (!account.startsWith("https://") || new URL(account).origin !== account)

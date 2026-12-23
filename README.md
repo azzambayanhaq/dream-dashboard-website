@@ -16,7 +16,7 @@ Setelah installer dan SHA256SUMS.txt tersedia di GitHub Releases, pastikan kedua
 - `bytes` berupa bilangan bulat ukuran installer dalam byte
 - `hash` berupa string SHA-256 sepanjang 64 karakter heksadesimal
 
-Tag mengikuti format `vX.Y.Z` dan nama berkas mengikuti format `Dream-Dashboard-X.Y.Z-x64-setup.exe`. Jalankan pengujian kembali sebelum deployment. Tautan akun bersifat opsional dan hanya muncul bila PUBLIC_APP_URL diatur ke origin HTTPS saat build.
+Tag mengikuti format `vX.Y.Z` dan nama berkas mengikuti format `Dream-Dashboard-X.Y.Z-x64-setup.exe`. Jalankan pengujian kembali sebelum deployment. Tautan Masuk dan Buka Web App menuju https://dreamapp.nicedream.my.id secara bawaan. Atur PUBLIC_APP_URL ke origin HTTPS lain saat build untuk lingkungan uji.
 
 ## Docker
 
