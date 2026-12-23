@@ -47,6 +47,18 @@ const links = {
   panduan: "Panduan",
   faq: "FAQ",
 };
+const pages = {
+  ...links,
+  unduh: "Unduh",
+  pembaruan: "Pembaruan",
+  privasi: "Privasi",
+};
+const legacy = location.hash.slice(1);
+const pathFor = (id: string) => (id === "beranda" ? "/" : "/" + id);
+if (Object.hasOwn(pages, legacy)) location.replace(pathFor(legacy));
+const page = (location.pathname.slice(1) || "beranda") as keyof typeof pages;
+if (page !== "beranda") document.title = pages[page] + " — Dream Dashboard";
+
 const features = [
   [
     CalendarDays,
@@ -98,7 +110,7 @@ const answers = [
   ],
 ];
 const Brand = () => (
-  <a href="#beranda" className="brand">
+  <a href="/" className="brand">
     <img src={logo} alt="" width="36" height="36" />
     dream<span>dashboard</span>
   </a>
@@ -125,16 +137,27 @@ function App() {
   const login = account;
   return (
     <>
-      <div className="scene" id="beranda">
+      <div className="scene" id="atas">
         <header>
           <div className="wrap bar">
             <Brand />
-            <nav className={open ? "open" : ""} onClick={() => toggle(false)}>
+            <nav
+              aria-label="Menu utama"
+              className={open ? "open" : ""}
+              onClick={() => toggle(false)}
+            >
               {Object.entries(links).map(([id, title]) => (
-                <a href={"#" + id} key={id}>
+                <a
+                  href={pathFor(id)}
+                  aria-current={page === id ? "page" : undefined}
+                  key={id}
+                >
                   {title}
                 </a>
               ))}
+              <a className="mobile-download" href="/unduh">
+                Unduh
+              </a>
             </nav>
             <div className="actions">
               {login && (
@@ -142,7 +165,7 @@ function App() {
                   Masuk <ArrowUpRight size={16} />
                 </a>
               )}
-              <a className="button small" href="#unduh">
+              <a className="button small" href="/unduh">
                 <Download size={17} /> {version ? "Unduh" : "Info rilis"}
               </a>
               <button
@@ -156,176 +179,211 @@ function App() {
             </div>
           </div>
         </header>
-        <div className="wrap hero">
-          <a className="pill" href="#pembaruan">
-            <i />{" "}
-            {version
-              ? "Versi " + version + " tersedia"
-              : "Rilis publik sedang disiapkan"}{" "}
-            <ChevronRight size={15} />
-          </a>
-          <h1>
-            Atur harimu,
-            <br />
-            <span>raih mimpimu.</span>
-          </h1>
-          <p>
-            Kelola tugas, catatan, kebiasaan, dan keuangan dalam satu aplikasi
-            desktop yang bisa kamu gunakan offline.
-          </p>
-          <div className="buttons">
-            <Installer />
-            <a className="button secondary" href={login}>
-              Buka Web App <ArrowUpRight size={18} />
-            </a>
-          </div>
-          <small>
-            Windows 64-bit · {version && size + " · "}Desktop tanpa akun
-          </small>
-        </div>
       </div>
       <main className="wrap">
-        <section id="pratinjau" aria-label="Pratinjau aplikasi">
-          <div className="frame">
-            <img
-              src={views[view]}
-              width="1366"
-              height="976"
-              alt={"Pratinjau " + view + " dengan data contoh"}
-            />
-          </div>
-          <div className="tabs">
-            {(Object.keys(views) as (keyof typeof views)[]).map((v) => (
-              <button
-                key={v}
-                aria-pressed={v === view}
-                onClick={() => select(v)}
-              >
-                {v}
-              </button>
-            ))}
-          </div>
-        </section>
-        <section id="fitur">
-          <b>Fitur</b>
-          <h2>Satu tempat untuk keseharianmu</h2>
-          <div className="grid">
-            {features.map(([Icon, title, desc]) => (
-              <article key={title}>
-                <Icon />
-                <h3>{title}</h3>
-                <p>{desc}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section id="unduh">
-          <b>Windows x64 {version && " · " + size + " · v" + version}</b>
-          <h2>
-            {version
-              ? "Unduh Dream Dashboard"
-              : "Installer publik belum tersedia"}
-          </h2>
-          <Installer />
-          <p>
-            {version
-              ? "Periksa SHA-256 sebelum menginstal. Installer v2.0.0 belum ditandatangani secara digital. Windows dapat menampilkan peringatan penerbit tidak dikenal."
-              : "Saat tersedia, installer dan checksum akan diterbitkan di GitHub Releases."}
-          </p>
-          {version && (
-            <details>
-              <summary>
-                Periksa berkas dengan SHA-256 <ChevronDown />
-              </summary>
-              <p>
-                Bandingkan hasil Get-FileHash di PowerShell dengan nilai berikut
-                sebelum instalasi.
-              </p>
-              <code>{hash}</code>
-              <a href={checksum}>Unduh checksum</a>
-            </details>
-          )}
-        </section>
-        <section id="panduan">
-          <b>Panduan</b>
-          <h2>Mulai dalam tiga langkah</h2>
-          <ol>
-            <li>
-              Unduh installer .exe untuk Windows 64-bit dan periksa berkasnya.
-            </li>
-            <li>
-              Jalankan installer dan ikuti petunjuknya. Koneksi internet mungkin
-              diperlukan untuk memasang Microsoft Edge WebView2.
-            </li>
-            <li>
-              Pada pemakaian pertama, isi nama panggilan, pilih lokasi data dan
-              cadangan, lalu klik <strong>Mulai tanpa akun</strong>. Profil baru
-              dimulai kosong.
-            </li>
-          </ol>
-        </section>
-        <section id="pembaruan">
-          <b>Pembaruan</b>
-          <h2>Riwayat versi desktop</h2>
-          {version && (
+        {page === "beranda" && (
+          <>
+            <div className="hero">
+              <div className="intro">
+                <a className="pill" href="/pembaruan">
+                  <i />{" "}
+                  {version
+                    ? "Versi " + version + " tersedia"
+                    : "Rilis publik sedang disiapkan"}{" "}
+                  <ChevronRight size={15} />
+                </a>
+                <h1>
+                  Atur harimu,
+                  <br />
+                  <span>raih mimpimu.</span>
+                </h1>
+                <p>
+                  Kelola tugas, catatan, kebiasaan, dan keuangan dalam satu
+                  aplikasi desktop yang bisa kamu gunakan offline.
+                </p>
+                <div className="buttons">
+                  <Installer />
+                  <a className="button secondary" href={login}>
+                    Buka Web App <ArrowUpRight size={18} />
+                  </a>
+                </div>
+                <small>
+                  Windows 64-bit · {version && size + " · "}Desktop tanpa akun
+                </small>
+              </div>
+              <div className="orbit" aria-hidden="true">
+                <div className="landscape" />
+                <span>
+                  <CalendarDays />
+                </span>
+                <span>
+                  <CheckCheck />
+                </span>
+              </div>
+            </div>
+            <a className="frame showcase" href="/pratinjau">
+              <img src={dashboard} alt="Lihat pratinjau Dream Dashboard" />
+            </a>
+          </>
+        )}
+        {page === "pratinjau" && (
+          <section id="pratinjau" aria-label="Pratinjau aplikasi">
+            <h1>Pratinjau aplikasi</h1>
+            <div className="tabs">
+              {(Object.keys(views) as (keyof typeof views)[]).map((v) => (
+                <button
+                  key={v}
+                  aria-pressed={v === view}
+                  onClick={() => select(v)}
+                >
+                  {v}
+                </button>
+              ))}
+            </div>
+            <div className="frame">
+              <img
+                src={views[view]}
+                width="1366"
+                height="976"
+                alt={"Pratinjau " + view + " dengan data contoh"}
+              />
+            </div>
+          </section>
+        )}
+        {page === "fitur" && (
+          <section id="fitur">
+            <b>Fitur</b>
+            <h1>Satu tempat untuk keseharianmu</h1>
+            <div className="grid">
+              {features.map(([Icon, title, desc]) => (
+                <article key={title}>
+                  <Icon />
+                  <h3>{title}</h3>
+                  <p>{desc}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+        {page === "unduh" && (
+          <section id="unduh">
+            <b>Windows x64 {version && " · " + size + " · v" + version}</b>
+            <h1>
+              {version
+                ? "Unduh Dream Dashboard"
+                : "Installer publik belum tersedia"}
+            </h1>
+            <Installer />
             <p>
-              <strong>v2.0.0</strong>　Profil lokal kosong, pilihan drive saat
-              pertama dibuka, dan panduan privasi.
+              {version
+                ? "Periksa SHA-256 sebelum menginstal. Installer v2.0.0 belum ditandatangani secara digital. Windows dapat menampilkan peringatan penerbit tidak dikenal."
+                : "Saat tersedia, installer dan checksum akan diterbitkan di GitHub Releases."}
             </p>
-          )}
-          <p>
-            <strong>v1.9.0</strong>　Peningkatan kinerja dan stabilitas
-            aplikasi.
-          </p>
-          <p>
-            <strong>v1.8.0</strong>　Pencadangan data dan persiapan
-            sinkronisasi.
-          </p>
-          <p>
-            <strong>v1.7.0</strong>　Pengaturan widget dan analitik dashboard.
-          </p>
-        </section>
-        <section id="faq">
-          <b>FAQ</b>
-          <h2>Pertanyaan umum</h2>
-          {answers.map(([q, a]) => (
-            <details key={q}>
-              <summary>
-                {q}
-                <ChevronDown />
-              </summary>
-              <p>{a}</p>
-            </details>
-          ))}
-        </section>
-        <section id="privasi">
-          <h3>Lisensi dan privasi</h3>
-          <p>
-            Web App menggunakan Supabase untuk autentikasi dan penyimpanan
-            dashboard terenkripsi. Simpan frasa sandi cloud secara aman. Desktop
-            v2.0.0 tetap berjalan lokal.
-          </p>
-          <p>
-            Nice Dream Production mengizinkan penggunaan pribadi dan bisnis
-            secara gratis. Kode sumber aplikasi desktop tetap privat. Baca
-            lisensi dan pemberitahuan privasi di installer atau Pengaturan
-            aplikasi. Hubungi{" "}
-            <a href="mailto:instanteen117@gmail.com">instanteen117@gmail.com</a>{" "}
-            untuk pertanyaan privasi. Jangan kirim PIN atau cadangan pribadi.
-          </p>
-          <p>
-            Halaman unduhan ini tidak menggunakan cookie pelacak atau analitik.
-            Server yang melayani unduhan dapat mencatat alamat IP dan waktu
-            akses. Data dashboard edisi lokal tersimpan lokal dan tidak diunggah
-            oleh situs ini.
-          </p>
-        </section>
+            {version && (
+              <details>
+                <summary>
+                  Periksa berkas dengan SHA-256 <ChevronDown />
+                </summary>
+                <p>
+                  Bandingkan hasil Get-FileHash di PowerShell dengan nilai
+                  berikut sebelum instalasi.
+                </p>
+                <code>{hash}</code>
+                <a href={checksum}>Unduh checksum</a>
+              </details>
+            )}
+          </section>
+        )}
+        {page === "panduan" && (
+          <section id="panduan">
+            <b>Panduan</b>
+            <h1>Mulai dalam tiga langkah</h1>
+            <ol>
+              <li>
+                Unduh installer .exe untuk Windows 64-bit dan periksa berkasnya.
+              </li>
+              <li>
+                Jalankan installer dan ikuti petunjuknya. Koneksi internet
+                mungkin diperlukan untuk memasang Microsoft Edge WebView2.
+              </li>
+              <li>
+                Pada pemakaian pertama, isi nama panggilan, pilih lokasi data
+                dan cadangan, lalu klik <strong>Mulai tanpa akun</strong>.
+                Profil baru dimulai kosong.
+              </li>
+            </ol>
+          </section>
+        )}
+        {page === "pembaruan" && (
+          <section id="pembaruan">
+            <b>Pembaruan</b>
+            <h1>Riwayat versi desktop</h1>
+            {version && (
+              <p>
+                <strong>v2.0.0</strong>　Profil lokal kosong, pilihan drive saat
+                pertama dibuka, dan panduan privasi.
+              </p>
+            )}
+            <p>
+              <strong>v1.9.0</strong>　Peningkatan kinerja dan stabilitas
+              aplikasi.
+            </p>
+            <p>
+              <strong>v1.8.0</strong>　Pencadangan data dan persiapan
+              sinkronisasi.
+            </p>
+            <p>
+              <strong>v1.7.0</strong>　Pengaturan widget dan analitik dashboard.
+            </p>
+          </section>
+        )}
+        {page === "faq" && (
+          <section id="faq">
+            <b>FAQ</b>
+            <h1>Pertanyaan umum</h1>
+            {answers.map(([q, a]) => (
+              <details key={q}>
+                <summary>
+                  {q}
+                  <ChevronDown />
+                </summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </section>
+        )}
+        {page === "privasi" && (
+          <section id="privasi">
+            <h1>Lisensi dan privasi</h1>
+            <p>
+              Web App menggunakan Supabase untuk autentikasi dan penyimpanan
+              dashboard terenkripsi. Simpan frasa sandi cloud secara aman.
+              Desktop v2.0.0 tetap berjalan lokal.
+            </p>
+            <p>
+              Nice Dream Production mengizinkan penggunaan pribadi dan bisnis
+              secara gratis. Kode sumber aplikasi desktop tetap privat. Baca
+              lisensi dan pemberitahuan privasi di installer atau Pengaturan
+              aplikasi. Hubungi{" "}
+              <a href="mailto:instanteen117@gmail.com">
+                instanteen117@gmail.com
+              </a>{" "}
+              untuk pertanyaan privasi. Jangan kirim PIN atau cadangan pribadi.
+            </p>
+            <p>
+              Halaman unduhan ini tidak menggunakan cookie pelacak atau
+              analitik. Server yang melayani unduhan dapat mencatat alamat IP
+              dan waktu akses. Data dashboard edisi lokal tersimpan lokal dan
+              tidak diunggah oleh situs ini.
+            </p>
+          </section>
+        )}
       </main>
       <footer className="wrap">
         <Brand />
-        <a href="#privasi">Privasi</a>
-        <a href="#pembaruan">Pembaruan</a>
-        <a href="#beranda">Kembali ke atas ↑</a>
+        <a href="/privasi">Privasi</a>
+        <a href="/pembaruan">Pembaruan</a>
+        <a href="#atas">Kembali ke atas ↑</a>
       </footer>
     </>
   );

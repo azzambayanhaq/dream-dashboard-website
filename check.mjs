@@ -17,7 +17,9 @@ const server = await preview({
 });
 let browser;
 try {
-  browser = await chromium.launch({ channel: "msedge" });
+  browser = await chromium.launch({
+    channel: process.env.BROWSER_CHANNEL || "msedge",
+  });
   for (const width of [1440, 390, 768, 320]) {
     const page = await browser.newPage({
       viewport: { width, height: 900 },
@@ -49,6 +51,26 @@ try {
     }
     for (const link of await page.locator(".primary").all())
       assert.equal(await link.getAttribute("href"), release.url);
+    async function visit(id) {
+      const mobile = width <= 1080 && (id !== "unduh" || width <= 680);
+      if (mobile) await page.locator(".menu").click();
+      const selector = id === "unduh" && !mobile ? ".actions" : "nav";
+      await page.locator(selector + ' a[href="/' + id + '"]').click();
+      await page.locator("#" + id).waitFor();
+      assert.equal(await page.locator("main section").count(), 1);
+      assert(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+    }
+    await visit("fitur");
+    await visit("panduan");
+    await visit("unduh");
+    assert.equal(
+      await page.locator(".primary").getAttribute("href"),
+      release.url,
+    );
     if (release.version) {
       assert.equal(await page.locator("code").textContent(), release.hash);
       assert.equal(
@@ -59,15 +81,21 @@ try {
       assert.equal(await page.locator("a[href$='.exe']").count(), 0);
       assert.match(await page.locator("#unduh").innerText(), /belum tersedia/);
     }
-    if (width <= 980) await page.locator(".menu").click();
-    await page.locator("nav a[href='#pratinjau']").click();
+    await visit("pratinjau");
     for (const button of await page.locator(".tabs button").all()) {
       await button.click();
       await page.locator(".frame img").evaluate((img) => img.decode());
       assert.equal(await button.getAttribute("aria-pressed"), "true");
     }
+    await visit("faq");
     await page.locator("#faq summary").first().click();
     assert(await page.locator("#faq p").first().isVisible());
+    for (const id of ["privasi", "pembaruan"]) {
+      await page.locator('footer a[href="/' + id + '"]').click();
+      await page.locator("#" + id).waitFor();
+    }
+    await page.goto("http://127.0.0.1:4191/#fitur");
+    await page.locator("#fitur").waitFor();
     assert.deepEqual(errors, []);
     await page.close();
     console.log(width, "OK");
